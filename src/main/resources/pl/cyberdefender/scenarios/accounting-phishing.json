@@ -1,0 +1,34 @@
+{
+  "id": "accounting-phishing",
+  "title": "Podejrzany komputer księgowości",
+  "description": "Pracownica księgowości kliknęła w link z e-maila podszywającego się pod bank. Kilka godzin później z jej komputera zaczyna wychodzić nietypowy ruch sieciowy.",
+  "missionGoal": "Ustal, co dzieje się z komputerem księgowości, i powstrzymaj zagrożenie, zanim dotrze do bazy danych firmy.",
+  "learningGoals": [
+    "Rozpoznawanie skutków ataku phishingowego",
+    "Sprawdzanie alertu przed podjęciem kosztownej decyzji",
+    "Różnica między izolacją urządzenia a blokadą konta"
+  ],
+  "seed": 2026,
+  "resources": {
+    "budget": 20,
+    "actionsPerRound": 3,
+    "roundLimit": 10
+  },
+  "network": {
+    "devices": [
+      { "id": "router",   "name": "Router",      "type": "ROUTER",      "critical": true,  "x": 330, "y": 170 },
+      { "id": "pc1",      "name": "PC1",         "type": "WORKSTATION", "critical": false, "employee": "J. Kowalski (recepcja)",  "x": 130, "y": 360 },
+      { "id": "pc2",      "name": "PC2",         "type": "WORKSTATION", "critical": false, "employee": "A. Nowak (księgowość)",   "x": 330, "y": 360 },
+      { "id": "pc3",      "name": "PC3",         "type": "WORKSTATION", "critical": false, "employee": "K. Zielińska (sprzedaż)", "x": 530, "y": 360 },
+      { "id": "server",   "name": "Serwer",      "type": "SERVER",      "critical": true,  "x": 560, "y": 170 },
+      { "id": "database", "name": "Baza danych", "type": "DATABASE",    "critical": true,  "x": 760, "y": 170 }
+    ],
+    "connections": [
+      { "from": "router", "to": "pc1" },
+      { "from": "router", "to": "pc2" },
+      { "from": "router", "to": "pc3" },
+      { "from": "router", "to": "server" },
+      { "from": "server", "to": "database" }
+    ]
+  }
+}
