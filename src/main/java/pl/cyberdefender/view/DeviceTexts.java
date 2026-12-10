@@ -51,7 +51,14 @@ public class DeviceTexts {
      * @return nazwa dla gracza
      */
     public String type(DeviceType type) {
-        return messages.getString("device.type." + type.name());
+        // switch po enumie bez "default": nowa wartość w DeviceType bez tekstu = błąd kompilacji
+        String key = switch (type) {
+            case ROUTER -> "device.type.ROUTER";
+            case WORKSTATION -> "device.type.WORKSTATION";
+            case SERVER -> "device.type.SERVER";
+            case DATABASE -> "device.type.DATABASE";
+        };
+        return messages.getString(key);
     }
 
     /**
@@ -61,7 +68,13 @@ public class DeviceTexts {
      * @return symbol i nazwa statusu
      */
     public String status(KnownStatus status) {
-        return messages.getString("status." + status.name());
+        String key = switch (status) {
+            case UNKNOWN -> "status.UNKNOWN";
+            case SUSPICIOUS -> "status.SUSPICIOUS";
+            case CLEAN -> "status.CLEAN";
+            case INFECTED -> "status.INFECTED";
+        };
+        return messages.getString(key);
     }
 
     /**

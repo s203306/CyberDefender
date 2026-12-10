@@ -297,7 +297,7 @@
     -fx-text-fill:          -cd-text-muted;
     -fx-background-color:   -cd-bg;
     -fx-border-color:       -cd-text-muted;
-    -fx-border-style:       segments(4, 4);
+    -fx-border-style:       dashed;
     -fx-border-radius:      14;
     -fx-background-radius:  14;
     -fx-padding:            6 16 6 16;
@@ -321,7 +321,7 @@
 /* odizolowane: biała przerywana ramka */
 .map-node.isolated{
     -fx-border-color:   -cd-text;
-    -fx-border-style:   segments(8, 6);
+    -fx-border-style:   dashed;
 }
 
 /* wybrane: gruba ramka w kolorze akcentu i poświata */
