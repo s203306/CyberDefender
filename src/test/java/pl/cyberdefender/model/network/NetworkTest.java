@@ -115,7 +115,7 @@ class NetworkTest {
         network.connect("PC1", "ROUTER"); // i w odwrotnej kolejności
 
         assertEquals(4, network.getConnections().size());
-        assertEquals(new Connection("ROUTER", "PC1"), network.getConnections().get(0));
+        assertEquals(new Connection("ROUTER", "PC1"), network.getConnections().getFirst());
     }
 
     // ---------- izolacja ----------

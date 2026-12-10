@@ -67,11 +67,13 @@
                 <!-- Akcje gracza -->
                 <VBox spacing="6.0">
                     <Label styleClass="section-header" text="%instructions.section.actions.title"/>
-                    <Label styleClass="section-text" wrapText="true" text="%instructions.action.viewLogs"/>
-                    <Label styleClass="section-text" wrapText="true" text="%instructions.action.scan"/>
-                    <Label styleClass="section-text" wrapText="true" text="%instructions.action.isolate"/>
-                    <Label styleClass="section-text" wrapText="true" text="%instructions.action.blockAccount"/>
-                    <Label styleClass="section-text" wrapText="true" text="%instructions.action.restore"/>
+                    <Label styleClass="section-text" wrapText="true" text="%instructions.actions.costNote"/>
+                    <!-- opisy akcji z kosztami z actions.json uzupełnia InstructionsController -->
+                    <Label fx:id="viewLogsLabel" styleClass="section-text" wrapText="true"/>
+                    <Label fx:id="scanLabel" styleClass="section-text" wrapText="true"/>
+                    <Label fx:id="isolateLabel" styleClass="section-text" wrapText="true"/>
+                    <Label fx:id="blockAccountLabel" styleClass="section-text" wrapText="true"/>
+                    <Label fx:id="restoreLabel" styleClass="section-text" wrapText="true"/>
                 </VBox>
 
                 <!-- Zasoby -->

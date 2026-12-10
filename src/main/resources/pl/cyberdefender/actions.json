@@ -1,0 +1,9 @@
+{
+  "actions": [
+    { "id": "VIEW_LOGS",     "budgetCost": 1 },
+    { "id": "SCAN",          "budgetCost": 2 },
+    { "id": "ISOLATE",       "budgetCost": 4 },
+    { "id": "BLOCK_ACCOUNT", "budgetCost": 3 },
+    { "id": "RESTORE",       "budgetCost": 3 }
+  ]
+}

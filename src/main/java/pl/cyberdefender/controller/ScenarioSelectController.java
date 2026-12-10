@@ -6,7 +6,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.layout.VBox;
 import pl.cyberdefender.data.ScenarioEntry;
-import pl.cyberdefender.data.ScenarioLoadException;
+import pl.cyberdefender.data.DataLoadException;
 import pl.cyberdefender.data.ScenarioLoader;
 import pl.cyberdefender.model.game.Scenario;
 import pl.cyberdefender.model.game.ScenarioResources;
@@ -53,7 +53,7 @@ public class ScenarioSelectController implements NavigatorAware {
 
         try {
             scenarioList.getItems().setAll(loader.loadCatalog());
-        } catch (ScenarioLoadException e) {
+        } catch (DataLoadException e) {
             // Nie ma nawet listy scenariuszy – pokazujemy błąd zamiast szczegółów.
             showError(resources.getString("scenarioSelect.error.indexTitle"),
                     format("scenarioSelect.error.index", e.getMessage()));

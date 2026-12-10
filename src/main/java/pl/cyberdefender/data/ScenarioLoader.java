@@ -1,7 +1,5 @@
 package pl.cyberdefender.data;
 
-import com.fasterxml.jackson.core.JacksonException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import pl.cyberdefender.data.ScenarioJson.ConnectionJson;
 import pl.cyberdefender.data.ScenarioJson.DeviceJson;
 import pl.cyberdefender.data.ScenarioJson.NetworkJson;
@@ -13,13 +11,14 @@ import pl.cyberdefender.model.network.Device;
 import pl.cyberdefender.model.network.DeviceType;
 import pl.cyberdefender.model.network.Network;
 
-import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+
+import static pl.cyberdefender.data.JsonReader.require;
 
 /**
  * Wczytuje scenariusz z pliku JSON i buduje z niego obiekty modelu.
@@ -32,7 +31,7 @@ import java.util.Map;
  *       {@link Scenario} itd. Tu wychodzą błędy treści, np. połączenie z nieistniejącym
  *       urządzeniem – reguły sprawdzają konstruktory i metody modelu.</li>
  * </ol>
- * Każdy błąd jest zamieniany na {@link ScenarioLoadException} z nazwą pliku w komunikacie.
+ * Każdy błąd jest zamieniany na {@link DataLoadException} z nazwą pliku w komunikacie.
  * <p>
  * Loader czyta też {@code index.json} – listę scenariuszy dla ekranu wyboru
  * ({@link #loadCatalog()}).
@@ -45,11 +44,8 @@ public class ScenarioLoader {
     /** Plik z listą scenariuszy pokazywanych na ekranie wyboru. */
     public static final String INDEX_FILE = "index.json";
 
-    /**
-     * Konwerter JSON ↔ obiekty Javy. Domyślnie zgłasza błąd przy nieznanym polu,
-     * więc literówka w pliku (np. {@code "budzet"}) nie przejdzie po cichu.
-     */
-    private final ObjectMapper mapper = new ObjectMapper();
+    /** Wspólne czytanie JSON-a z czytelnymi błędami. */
+    private final JsonReader reader = new JsonReader();
 
     /**
      * Wczytuje listę scenariuszy z {@code index.json} i próbuje wczytać każdy z nich.
@@ -58,7 +54,7 @@ public class ScenarioLoader {
      * pozycja z błędem ({@link ScenarioEntry#broken}).
      *
      * @return pozycje w kolejności z {@code index.json}
-     * @throws ScenarioLoadException jeśli sam {@code index.json} jest brakujący albo niepoprawny
+     * @throws DataLoadException jeśli sam {@code index.json} jest brakujący albo niepoprawny
      */
     public List<ScenarioEntry> loadCatalog() {
         return loadEntries(loadIndex());
@@ -75,7 +71,7 @@ public class ScenarioLoader {
         for (String fileName : fileNames) {
             try {
                 entries.add(ScenarioEntry.loaded(fileName, loadResource(fileName)));
-            } catch (ScenarioLoadException e) {
+            } catch (DataLoadException e) {
                 entries.add(ScenarioEntry.broken(fileName, e.getMessage()));
             }
         }
@@ -86,14 +82,10 @@ public class ScenarioLoader {
      * Wczytuje z zasobów listę nazw plików scenariuszy ({@value #INDEX_FILE}).
      *
      * @return nazwy plików scenariuszy
-     * @throws ScenarioLoadException jeśli pliku nie ma albo jest niepoprawny
+     * @throws DataLoadException jeśli pliku nie ma albo jest niepoprawny
      */
     public List<String> loadIndex() {
-        try (InputStream in = openResource(INDEX_FILE)) {
-            return loadIndex(in, INDEX_FILE);
-        } catch (IOException e) {
-            throw new ScenarioLoadException(INDEX_FILE, "błąd odczytu pliku", e);
-        }
+        return toFileList(reader.readResource(SCENARIOS_DIR + INDEX_FILE, INDEX_FILE, ScenarioIndexJson.class), INDEX_FILE);
     }
 
     /**
@@ -102,12 +94,16 @@ public class ScenarioLoader {
      * @param in         strumień z treścią JSON
      * @param sourceName nazwa źródła do komunikatów o błędach
      * @return nazwy plików scenariuszy, tylko do odczytu
-     * @throws ScenarioLoadException jeśli JSON jest niepoprawny albo lista jest pusta
+     * @throws DataLoadException jeśli JSON jest niepoprawny albo lista jest pusta
      */
     public List<String> loadIndex(InputStream in, String sourceName) {
-        ScenarioIndexJson json = readJson(in, sourceName, ScenarioIndexJson.class);
+        return toFileList(reader.read(in, sourceName, ScenarioIndexJson.class), sourceName);
+    }
+
+    /** Sprawdza listę z {@code index.json}: niepusta, bez pustych nazw. */
+    private static List<String> toFileList(ScenarioIndexJson index, String sourceName) {
         try {
-            List<String> files = require(json.scenarios(), "scenarios");
+            List<String> files = require(index.scenarios(), "scenarios");
             if (files.isEmpty()) {
                 throw new IllegalArgumentException("Lista scenariuszy jest pusta");
             }
@@ -118,7 +114,7 @@ public class ScenarioLoader {
             }
             return List.copyOf(files);
         } catch (IllegalArgumentException e) {
-            throw new ScenarioLoadException(sourceName, e.getMessage(), e);
+            throw new DataLoadException(sourceName, e.getMessage(), e);
         }
     }
 
@@ -128,14 +124,10 @@ public class ScenarioLoader {
      *
      * @param fileName nazwa pliku, np. {@code "accounting-phishing.json"}
      * @return scenariusz z nową siecią w stanie początkowym
-     * @throws ScenarioLoadException jeśli pliku nie ma albo jest niepoprawny
+     * @throws DataLoadException jeśli pliku nie ma albo jest niepoprawny
      */
     public Scenario loadResource(String fileName) {
-        try (InputStream in = openResource(fileName)) {
-            return load(in, fileName);
-        } catch (IOException e) {
-            throw new ScenarioLoadException(fileName, "błąd odczytu pliku", e);
-        }
+        return toScenario(reader.readResource(SCENARIOS_DIR + fileName, fileName, ScenarioJson.class), fileName);
     }
 
     /**
@@ -144,44 +136,26 @@ public class ScenarioLoader {
      * @param in         strumień z treścią JSON
      * @param sourceName nazwa źródła do komunikatów o błędach
      * @return scenariusz z nową siecią w stanie początkowym
-     * @throws ScenarioLoadException jeśli JSON albo jego treść jest niepoprawna
+     * @throws DataLoadException jeśli JSON albo jego treść jest niepoprawna
      */
     public Scenario load(InputStream in, String sourceName) {
-        ScenarioJson json = readJson(in, sourceName, ScenarioJson.class);
-        try {
-            return toScenario(json);
-        } catch (IllegalArgumentException e) {
-            throw new ScenarioLoadException(sourceName, e.getMessage(), e);
-        }
+        return toScenario(reader.read(in, sourceName, ScenarioJson.class), sourceName);
     }
 
-    /** Otwiera plik z folderu scenariuszy; brak pliku zgłasza jako {@link ScenarioLoadException}. */
-    private InputStream openResource(String fileName) {
-        String path = SCENARIOS_DIR + fileName;
-        InputStream in = ScenarioLoader.class.getResourceAsStream(path);
-        if (in == null) {
-            throw new ScenarioLoadException(fileName, "nie znaleziono pliku " + path);
-        }
-        return in;
-    }
-
-    // ---------- krok 1: JSON → DTO ----------
-
-    /** Zamienia JSON na rekord DTO podanego typu (scenariusz albo indeks). */
-    private <T> T readJson(InputStream in, String sourceName, Class<T> type) {
-        try {
-            return mapper.readValue(in, type);
-        } catch (JacksonException e) {
-            String where = e.getLocation() == null ? "" : " (linia " + e.getLocation().getLineNr() + ")";
-            throw new ScenarioLoadException(sourceName, "niepoprawny JSON" + where + ": " + e.getOriginalMessage(), e);
-        } catch (IOException e) {
-            throw new ScenarioLoadException(sourceName, "błąd odczytu", e);
-        }
-    }
+    // ---------- krok 1: JSON → DTO robi JsonReader ----------
 
     // ---------- krok 2: DTO → model ----------
 
-    private Scenario toScenario(ScenarioJson json) {
+    /** Buduje model ze scenariusza DTO; błąd treści zamienia na {@link DataLoadException}. */
+    private static Scenario toScenario(ScenarioJson json, String sourceName) {
+        try {
+            return buildScenario(json);
+        } catch (IllegalArgumentException e) {
+            throw new DataLoadException(sourceName, e.getMessage(), e);
+        }
+    }
+
+    private static Scenario buildScenario(ScenarioJson json) {
         NetworkJson networkJson = require(json.network(), "network");
         ResourcesJson resourcesJson = require(json.resources(), "resources");
 
@@ -213,16 +187,5 @@ public class ScenarioLoader {
             throw new IllegalArgumentException("Nieznany typ urządzenia " + deviceId + ": " + type
                     + " (dozwolone: " + Arrays.toString(DeviceType.values()) + ")");
         }
-    }
-
-    /**
-     * Zwraca wartość albo zgłasza brak wymaganego pola. Metoda generyczna ({@code <T>}),
-     * więc działa dla każdego typu: sekcji, listy, liczby.
-     */
-    private static <T> T require(T value, String field) {
-        if (value == null) {
-            throw new IllegalArgumentException("Brak wymaganego pola " + field);
-        }
-        return value;
     }
 }

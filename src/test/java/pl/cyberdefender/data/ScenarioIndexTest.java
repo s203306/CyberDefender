@@ -67,23 +67,23 @@ class ScenarioIndexTest {
 
     @Test
     void emptyListThrows() {
-        assertThrows(ScenarioLoadException.class, () -> loadIndexText("{ \"scenarios\": [] }"));
+        assertThrows(DataLoadException.class, () -> loadIndexText("{ \"scenarios\": [] }"));
     }
 
     @Test
     void missingListThrows() {
-        ScenarioLoadException e = assertThrows(ScenarioLoadException.class, () -> loadIndexText("{ }"));
+        DataLoadException e = assertThrows(DataLoadException.class, () -> loadIndexText("{ }"));
 
         assertTrue(e.getMessage().startsWith("index-test.json: "));
     }
 
     @Test
     void blankFileNameThrows() {
-        assertThrows(ScenarioLoadException.class, () -> loadIndexText("{ \"scenarios\": [\"a.json\", \" \"] }"));
+        assertThrows(DataLoadException.class, () -> loadIndexText("{ \"scenarios\": [\"a.json\", \" \"] }"));
     }
 
     @Test
     void unknownFieldThrows() {
-        assertThrows(ScenarioLoadException.class, () -> loadIndexText("{ \"scenarioss\": [\"a.json\"] }"));
+        assertThrows(DataLoadException.class, () -> loadIndexText("{ \"scenarioss\": [\"a.json\"] }"));
     }
 }

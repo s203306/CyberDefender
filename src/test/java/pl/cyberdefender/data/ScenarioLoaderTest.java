@@ -39,8 +39,11 @@ class ScenarioLoaderTest {
         return loader.load(new ByteArrayInputStream(json.getBytes(StandardCharsets.UTF_8)), "test.json");
     }
 
-    private ScenarioLoadException loadFails(String json) {
-        return assertThrows(ScenarioLoadException.class, () -> loadText(json));
+    /** Sprawdza, że wczytanie się nie udaje, i zwraca komunikat (zawsze z nazwą pliku). */
+    private String loadError(String json) {
+        DataLoadException e = assertThrows(DataLoadException.class, () -> loadText(json));
+        assertTrue(e.getMessage().startsWith("test.json: "), e.getMessage());
+        return e.getMessage();
     }
 
     // ---------- prawdziwy plik scenariusza ----------
@@ -83,7 +86,7 @@ class ScenarioLoaderTest {
 
     @Test
     void missingFileThrows() {
-        ScenarioLoadException e = assertThrows(ScenarioLoadException.class,
+        DataLoadException e = assertThrows(DataLoadException.class,
                 () -> loader.loadResource("nie-ma-takiego.json"));
 
         assertTrue(e.getMessage().startsWith("nie-ma-takiego.json"));
@@ -105,54 +108,54 @@ class ScenarioLoaderTest {
 
     @Test
     void syntaxErrorThrows() {
-        ScenarioLoadException e = loadFails(MINIMAL.replace("\"title\": \"Mini\",", "\"title\": \"Mini\""));
+        String error = loadError(MINIMAL.replace("\"title\": \"Mini\",", "\"title\": \"Mini\""));
 
-        assertTrue(e.getMessage().startsWith("test.json: niepoprawny JSON"));
+        assertTrue(error.startsWith("test.json: niepoprawny JSON"));
     }
 
     @Test
     void unknownFieldThrows() {
-        loadFails(MINIMAL.replace("\"budget\"", "\"budzet\""));
+        loadError(MINIMAL.replace("\"budget\"", "\"budzet\""));
     }
 
     @Test
     void unknownDeviceTypeThrows() {
-        ScenarioLoadException e = loadFails(MINIMAL.replace("\"WORKSTATION\"", "\"LAPTOP\""));
+        String error = loadError(MINIMAL.replace("\"WORKSTATION\"", "\"LAPTOP\""));
 
-        assertTrue(e.getMessage().contains("Nieznany typ urządzenia b: LAPTOP"));
+        assertTrue(error.contains("Nieznany typ urządzenia b: LAPTOP"));
     }
 
     @Test
     void connectionToUnknownDeviceThrows() {
-        ScenarioLoadException e = loadFails(MINIMAL.replace("\"to\": \"b\"", "\"to\": \"zzz\""));
+        String error = loadError(MINIMAL.replace("\"to\": \"b\"", "\"to\": \"zzz\""));
 
-        assertTrue(e.getMessage().contains("zzz"));
+        assertTrue(error.contains("zzz"));
     }
 
     @Test
     void duplicateDeviceIdThrows() {
-        loadFails(MINIMAL.replace("\"id\": \"b\"", "\"id\": \"a\""));
+        loadError(MINIMAL.replace("\"id\": \"b\"", "\"id\": \"a\""));
     }
 
     @Test
     void missingPositionThrows() {
-        loadFails(MINIMAL.replace(", \"x\": 30", ""));
+        loadError(MINIMAL.replace(", \"x\": 30", ""));
     }
 
     @Test
     void missingSeedThrows() {
-        loadFails(MINIMAL.replace("\"seed\": 7,", ""));
+        loadError(MINIMAL.replace("\"seed\": 7,", ""));
     }
 
     @Test
     void zeroBudgetThrows() {
-        loadFails(MINIMAL.replace("\"budget\": 5", "\"budget\": 0"));
+        loadError(MINIMAL.replace("\"budget\": 5", "\"budget\": 0"));
     }
 
     @Test
     void missingNetworkSectionThrows() {
         String withoutNetwork = MINIMAL.substring(0, MINIMAL.indexOf(",\n  \"network\"")) + "\n}";
 
-        loadFails(withoutNetwork);
+        loadError(withoutNetwork);
     }
 }
