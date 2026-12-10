@@ -123,8 +123,14 @@ public class ScenarioSelectController implements NavigatorAware {
             return;
         }
         // Wczytujemy od nowa, żeby gra dostała świeżą sieć (Network jest zmienny).
-        Scenario scenario = loader.loadResource(selected.fileName());
-        // Ekran gry powstanie w zadaniu 3.1 – na razie tylko potwierdzenie w konsoli.
-        System.out.println("Start scenariusza: " + scenario.title());
+        Scenario scenario;
+        try {
+            scenario = loader.loadResource(selected.fileName());
+        } catch (DataLoadException e) {
+            // Plik mógł się zmienić od wyświetlenia listy.
+            showError(selected.fileName(), format("scenarioSelect.error.file", e.getMessage()));
+            return;
+        }
+        navigator.startGame(scenario);
     }
 }

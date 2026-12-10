@@ -26,6 +26,10 @@
     </Label>
 
     <VBox styleClass="menu-buttons" alignment="CENTER" spacing="12.0">
+        <!-- Widoczny tylko przy wstrzymanej grze (ustawia kontroler) -->
+        <Button fx:id="continueButton" styleClass="menu-button" text="%menu.button.continue"
+                prefWidth="240.0" prefHeight="48.0" onAction="#onContinue"
+                visible="false" managed="false"/>
         <Button styleClass="menu-button" text="%menu.button.newGame"
                 prefWidth="240.0" prefHeight="48.0" onAction="#onNewGame"/>
         <Button styleClass="menu-button" text="%menu.button.instructions"

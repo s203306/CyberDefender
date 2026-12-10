@@ -183,3 +183,177 @@
 .list-view .list-cell.scenario-error:filled:selected{
     -fx-text-fill:  -cd-bg;
 }
+
+/*
+    Ekran gry (game.fxml)*/
+.top-bar{
+    -fx-background-color:   -cd-surface;
+    -fx-background-radius:  6;
+    -fx-padding:            8 12 8 16;
+}
+
+.game-logo{
+    -fx-font-size:      22px;
+    -fx-font-weight:    bold;
+    -fx-text-fill:      -cd-accent;
+}
+
+.top-bar-item{
+    -fx-font-size:      18px;
+}
+
+.panel{
+    -fx-background-color:   -cd-surface;
+    -fx-background-radius:  6;
+    -fx-border-color:       -cd-border;
+    -fx-border-radius:      6;
+    -fx-padding:            10;
+}
+
+.panel-header{
+    -fx-font-size:      16px;
+    -fx-font-weight:    bold;
+    -fx-text-fill:      -cd-accent;
+}
+
+.hint-text{
+    -fx-text-fill:  -cd-text-muted;
+}
+
+.device-status{
+    -fx-font-size:      18px;
+    -fx-font-weight:    bold;
+}
+
+.summary-text{
+    -fx-text-fill:  -cd-text-muted;
+}
+
+.game-list{
+    -fx-background-color:   -cd-bg;
+}
+
+.game-list .list-cell{
+    -fx-background-color:   -cd-bg;
+    -fx-font-size:          16px;
+    -fx-padding:            4 8 4 8;
+}
+
+.game-list .placeholder .label{
+    -fx-text-fill:  -cd-text-muted;
+}
+
+.action-button{
+    -fx-background-color:   transparent;
+    -fx-background-radius:  6;
+    -fx-border-color:       -cd-accent;
+    -fx-border-radius:      6;
+    -fx-text-fill:          -cd-text;
+    -fx-font-size:          16px;
+    -fx-padding:            6 12 6 12;
+    -fx-cursor:             hand;
+}
+
+.action-button:hover{
+    -fx-background-color:   -cd-accent;
+    -fx-text-fill:          -cd-bg;
+}
+
+/* wyszarzone akcje i przyciski (JavaFX dodaje też przezroczystość) */
+.action-button:disabled,
+.end-round-button:disabled{
+    -fx-border-color:   -cd-border;
+}
+
+.end-round-button{
+    -fx-font-weight:    bold;
+}
+
+/*
+    Mapa sieci (NetworkMapView)*/
+.network-map{
+    -fx-background-color:   -cd-bg;
+    -fx-background-radius:  6;
+}
+
+.map-link{
+    -fx-stroke:         -cd-border;
+    -fx-stroke-width:   3;
+}
+
+/* połączenia odizolowanego urządzenia – linia przerywana */
+.map-link.isolated{
+    -fx-stroke:             -cd-text-muted;
+    -fx-stroke-dash-array:  10 8;
+}
+
+.internet-link{
+    -fx-stroke-dash-array:  2 6;
+}
+
+.map-internet{
+    -fx-font-size:          15px;
+    -fx-font-weight:        bold;
+    -fx-text-fill:          -cd-text-muted;
+    -fx-background-color:   -cd-bg;
+    -fx-border-color:       -cd-text-muted;
+    -fx-border-style:       segments(4, 4);
+    -fx-border-radius:      14;
+    -fx-background-radius:  14;
+    -fx-padding:            6 16 6 16;
+}
+
+.map-node{
+    -fx-background-color:   -cd-surface;
+    -fx-background-radius:  8;
+    -fx-border-color:       -cd-border;
+    -fx-border-width:       2;
+    -fx-border-radius:      8;
+    -fx-padding:            8;
+    -fx-cursor:             hand;
+}
+
+/*noinspection CssInvalidFunction*/
+.map-node:hover{
+    -fx-background-color:   derive(-cd-surface, +20%);
+}
+
+/* odizolowane: biała przerywana ramka */
+.map-node.isolated{
+    -fx-border-color:   -cd-text;
+    -fx-border-style:   segments(8, 6);
+}
+
+/* wybrane: gruba ramka w kolorze akcentu i poświata */
+.map-node.selected{
+    -fx-border-color:   -cd-accent;
+    -fx-border-width:   3;
+    -fx-effect:         dropshadow(gaussian, rgba(46, 196, 182, 0.7), 14, 0.3, 0, 0);
+}
+
+.map-node-name{
+    -fx-font-size:      18px;
+    -fx-font-weight:    bold;
+}
+
+.map-node-type{
+    -fx-font-size:      14px;
+    -fx-text-fill:      -cd-text-muted;
+}
+
+.map-node-status{
+    -fx-font-size:      15px;
+    -fx-font-weight:    bold;
+}
+
+.map-node-marker{
+    -fx-font-size:      14px;
+    -fx-font-weight:    bold;
+}
+
+.map-node-note{
+    -fx-font-family:    "Arial"; /* kursywa – jw. */
+    -fx-font-style:     italic;
+    -fx-font-size:      14px;
+    -fx-text-fill:      -cd-text-muted;
+}

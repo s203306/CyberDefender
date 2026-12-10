@@ -5,7 +5,8 @@ public enum Screen {
 
     MAIN_MENU("main-menu.fxml"),
     INSTRUCTIONS("instructions.fxml"),
-    SCENARIO_SELECT("scenario-select.fxml");
+    SCENARIO_SELECT("scenario-select.fxml"),
+    GAME("game.fxml");
 
     private static final String FXML_DIR = "/pl/cyberdefender/fxml/";
 
