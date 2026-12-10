@@ -34,14 +34,16 @@
                 <Label fx:id="scenarioTitleLabel" styleClass="details-title" wrapText="true"/>
                 <Label fx:id="descriptionLabel" wrapText="true"/>
 
-                <Label styleClass="details-header" text="%scenarioSelect.label.learning"/>
-                <Label fx:id="learningLabel" wrapText="true"/>
+                <VBox fx:id="detailsSections" spacing="10.0">
+                    <Label styleClass="details-header" text="%scenarioSelect.label.learning"/>
+                    <Label fx:id="learningLabel" wrapText="true"/>
 
-                <Label styleClass="details-header" text="%scenarioSelect.label.goal"/>
-                <Label fx:id="goalLabel" wrapText="true"/>
+                    <Label styleClass="details-header" text="%scenarioSelect.label.goal"/>
+                    <Label fx:id="goalLabel" wrapText="true"/>
 
-                <Label styleClass="details-header" text="%scenarioSelect.label.resources"/>
-                <Label fx:id="resourcesLabel" wrapText="true"/>
+                    <Label styleClass="details-header" text="%scenarioSelect.label.resources"/>
+                    <Label fx:id="resourcesLabel" wrapText="true"/>
+                </VBox>
             </VBox>
         </HBox>
     </center>
@@ -53,7 +55,7 @@
             </BorderPane.margin>
             <Button styleClass="menu-button" text="%common.button.back"
                     prefWidth="160.0" prefHeight="44.0" onAction="#onBack"/>
-            <Button styleClass="menu-button" text="%scenarioSelect.button.start"
+            <Button fx:id="startButton" styleClass="menu-button" text="%scenarioSelect.button.start"
                     prefWidth="160.0" prefHeight="44.0" onAction="#onStart"/>
         </HBox>
     </bottom>

@@ -1,0 +1,6 @@
+{
+  "scenarios": [
+    "accounting-phishing.json",
+    "midnight-false-alarm.json"
+  ]
+}

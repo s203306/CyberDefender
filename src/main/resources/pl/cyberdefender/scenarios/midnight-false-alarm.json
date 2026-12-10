@@ -1,0 +1,34 @@
+{
+  "id": "midnight-false-alarm",
+  "title": "Fałszywy alarm o północy",
+  "description": "Tuż po północy system monitoringu zgłasza duży transfer danych z komputera recepcji. Dyżurny administrator dostaje alert i musi zdecydować, czy firma jest atakowana.",
+  "missionGoal": "Sprawdź, które sygnały oznaczają prawdziwe zagrożenie, i nie dopuść, by atak dotarł do bazy danych firmy.",
+  "learningGoals": [
+    "Weryfikowanie alertu, zanim podejmie się kosztowną decyzję",
+    "Szukanie zagrożeń, które nie wywołują alarmu",
+    "Rozsądne gospodarowanie budżetem"
+  ],
+  "seed": 1200,
+  "resources": {
+    "budget": 18,
+    "actionsPerRound": 3,
+    "roundLimit": 8
+  },
+  "network": {
+    "devices": [
+      { "id": "router",   "name": "Router",      "type": "ROUTER",      "critical": true,  "x": 330, "y": 170 },
+      { "id": "pc1",      "name": "PC1",         "type": "WORKSTATION", "critical": false, "employee": "J. Kowalski (recepcja)",  "x": 130, "y": 360 },
+      { "id": "pc2",      "name": "PC2",         "type": "WORKSTATION", "critical": false, "employee": "A. Nowak (księgowość)",   "x": 330, "y": 360 },
+      { "id": "pc3",      "name": "PC3",         "type": "WORKSTATION", "critical": false, "employee": "K. Zielińska (sprzedaż)", "x": 530, "y": 360 },
+      { "id": "server",   "name": "Serwer",      "type": "SERVER",      "critical": true,  "x": 560, "y": 170 },
+      { "id": "database", "name": "Baza danych", "type": "DATABASE",    "critical": true,  "x": 760, "y": 170 }
+    ],
+    "connections": [
+      { "from": "router", "to": "pc1" },
+      { "from": "router", "to": "pc2" },
+      { "from": "router", "to": "pc3" },
+      { "from": "router", "to": "server" },
+      { "from": "server", "to": "database" }
+    ]
+  }
+}

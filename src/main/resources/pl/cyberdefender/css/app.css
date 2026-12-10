@@ -169,3 +169,17 @@
     -fx-background-color:   -cd-accent;
     -fx-text-fill:          -cd-bg;
 }
+
+/*
+    Błędy wczytywania (ekran wyboru scenariusza) – kolor + symbol ⚠ w tekście*/
+.error-text{
+    -fx-text-fill:  -cd-status-infected;
+}
+
+.list-view .list-cell.scenario-error{
+    -fx-text-fill:  -cd-status-infected;
+}
+
+.list-view .list-cell.scenario-error:filled:selected{
+    -fx-text-fill:  -cd-bg;
+}
